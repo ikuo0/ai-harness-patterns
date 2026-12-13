@@ -6,6 +6,7 @@ from typing import TypedDict
 class ConfigTemplate(TypedDict):
     document_root: str
     history_directory: str
+    log_directory: str
     model: str
     ollama_host: str
     llm_timeout: float
@@ -20,6 +21,7 @@ class ConfigTemplate(TypedDict):
 config_template: ConfigTemplate = {
     "document_root": "",
     "history_directory": "",
+    "log_directory": "tmp/impl_01_os_tools_work/logs",
     "model": "qwen3:8b",
     "ollama_host": "http://localhost:11434",
     "llm_timeout": 120.0,

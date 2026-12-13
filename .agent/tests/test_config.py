@@ -15,6 +15,7 @@ class ConfigTests(unittest.TestCase):
         config = create_config(Path("/documents"), Path("/history"))
         self.assertEqual(config.document_root, "/documents")
         self.assertEqual(config.history_directory, "/history")
+        self.assertEqual(config.log_directory, "tmp/impl_01_os_tools_work/logs")
         self.assertEqual(config.model, "qwen3:8b")
         self.assertEqual(config.ollama_host, "http://localhost:11434")
         self.assertEqual(config.llm_timeout, 120.0)
@@ -32,6 +33,7 @@ class ConfigTests(unittest.TestCase):
     def test_app_values_override_every_default(self):
         config = create_config(
             "/documents", "/history",
+            log_directory=Path("/logs"),
             model="custom:model",
             ollama_host="http://example.test:11434",
             llm_timeout=30.5,
@@ -43,6 +45,7 @@ class ConfigTests(unittest.TestCase):
             harness_token_buffer=5,
         )
         self.assertEqual(config.model, "custom:model")
+        self.assertEqual(config.log_directory, "/logs")
         self.assertEqual(config.ollama_host, "http://example.test:11434")
         self.assertEqual(config.llm_timeout, 30.5)
         self.assertEqual(config.system_prompt_template, "Read /documents")
@@ -57,6 +60,7 @@ class ConfigTests(unittest.TestCase):
         invalid = (
             {"document_root": ""},
             {"history_directory": " "},
+            {"log_directory": " "},
             {"model": ""},
             {"ollama_host": ""},
             {"llm_timeout": 0},

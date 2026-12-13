@@ -37,15 +37,18 @@ python -m impl_01_os_tools.src.libs.llm.status \
 ```bash
 # 凡例
 python -m impl_01_os_tools.src.app.mqtt_query \
-  --history-directory <履歴専用フォルダ> --ollama-host http://ollama:11434
+  --history-directory <履歴専用フォルダ> \
+  --log-directory tmp/impl_01_os_tools_work/logs --ollama-host http://ollama:11434
 
 # 実際の実行例
 python -m impl_01_os_tools.src.app.mqtt_query \
+  --log-directory tmp/impl_01_os_tools_work/logs \
   --history-directory tmp/impl_01_os_tools_work/history --ollama-host http://ollama:11434
 ```
 
 質問を入力し、Ctrl+D で送信します。資料検索と再問い合わせを行い、
 保存した履歴から回答を表示します。履歴フォルダには履歴以外を置かないでください。
+開始・終了時刻と処理中のログはログフォルダに記録します。
 設定や履歴の詳細は [MQTT アプリ仕様](src/app/mqtt_query/spec.md)を参照してください。
 
 コマンド実行例

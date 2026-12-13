@@ -1,7 +1,9 @@
 # 実行コマンド
 ```bash
 python -m impl_01_os_tools.src.app.mqtt_query \
-  --history-directory tmp/impl_01_os_tools_work/history --ollama-host http://ollama:11434
+  --history-directory tmp/impl_01_os_tools_work/history \
+  --log-directory tmp/impl_01_os_tools_work/logs \
+  --ollama-host http://ollama:11434
 ```
 
 # サンプルプロンプト

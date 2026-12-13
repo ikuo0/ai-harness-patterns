@@ -10,6 +10,7 @@ from impl_01_os_tools.src.libs.definitions.config_template import config_templat
 class Config(NamedTuple):
     document_root: str
     history_directory: str
+    log_directory: str
     model: str
     ollama_host: str
     llm_timeout: float
@@ -25,6 +26,7 @@ def create_config(
     document_root: str | Path,
     history_directory: str | Path,
     *,
+    log_directory: str | Path | None = None,
     ollama_host: str | None = None,
     model: str | None = None,
     llm_timeout: float | None = None,
@@ -40,6 +42,9 @@ def create_config(
         raise ValueError("document_root and history_directory must be paths")
     root = str(document_root)
     history = str(history_directory)
+    selected_log_directory = config_template["log_directory"] if log_directory is None else log_directory
+    if not isinstance(selected_log_directory, (str, Path)) or not str(selected_log_directory).strip():
+        raise ValueError("log_directory must be a non-empty path")
     selected_model = config_template["model"] if model is None else model
     selected_host = config_template["ollama_host"] if ollama_host is None else ollama_host
     selected_timeout = config_template["llm_timeout"] if llm_timeout is None else llm_timeout
@@ -93,6 +98,7 @@ def create_config(
     return Config(
         document_root=root,
         history_directory=history,
+        log_directory=str(selected_log_directory),
         model=selected_model,
         ollama_host=selected_host,
         llm_timeout=float(selected_timeout),
