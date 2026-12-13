@@ -1,0 +1,245 @@
+{
+    "metadata": {
+        "input_pdf": "resources/origin/ibm/mqtt_v3.1ja/mqtt-v3r1_ja.pdf",
+        "output_dir": "resources/extracted/ibm/mqtt_v3.1ja",
+        "prefix": "page_",
+        "suffix": "",
+        "overwrite": false,
+        "start_time": 1797143273608,
+        "end_time": 1797143285388,
+        "elapsed_time": 11779,
+        "pdf_info": {
+            "format": "PDF 1.5",
+            "title": "MQTT V3.1 プロトコル仕様",
+            "author": "IBM_ADMIN",
+            "subject": "",
+            "keywords": "",
+            "creator": "Word 用 Acrobat PDFMaker 10.1",
+            "producer": "Adobe PDF Library 10.0",
+            "creationDate": "D:20140310094635+09'00'",
+            "modDate": "D:20140310094657+09'00'",
+            "trapped": "",
+            "encryption": null,
+            "filename": "mqtt-v3r1_ja.pdf",
+            "page_count": 43,
+            "file_size": 271339
+        }
+    },
+    "pages": {
+        "1": {
+            "file": "page_001.md",
+            "start_time": 1797143273611,
+            "end_time": 1797143274128
+        },
+        "2": {
+            "file": "page_002.md",
+            "start_time": 1797143274128,
+            "end_time": 1797143274298
+        },
+        "3": {
+            "file": "page_003.md",
+            "start_time": 1797143274298,
+            "end_time": 1797143274444
+        },
+        "4": {
+            "file": "page_004.md",
+            "start_time": 1797143274444,
+            "end_time": 1797143274645
+        },
+        "5": {
+            "file": "page_005.md",
+            "start_time": 1797143274645,
+            "end_time": 1797143274960
+        },
+        "6": {
+            "file": "page_006.md",
+            "start_time": 1797143274960,
+            "end_time": 1797143275188
+        },
+        "7": {
+            "file": "page_007.md",
+            "start_time": 1797143275188,
+            "end_time": 1797143275415
+        },
+        "8": {
+            "file": "page_008.md",
+            "start_time": 1797143275415,
+            "end_time": 1797143275582
+        },
+        "9": {
+            "file": "page_009.md",
+            "start_time": 1797143275582,
+            "end_time": 1797143275875
+        },
+        "10": {
+            "file": "page_010.md",
+            "start_time": 1797143275875,
+            "end_time": 1797143276191
+        },
+        "11": {
+            "file": "page_011.md",
+            "start_time": 1797143276191,
+            "end_time": 1797143276495
+        },
+        "12": {
+            "file": "page_012.md",
+            "start_time": 1797143276495,
+            "end_time": 1797143276701
+        },
+        "13": {
+            "file": "page_013.md",
+            "start_time": 1797143276701,
+            "end_time": 1797143276972
+        },
+        "14": {
+            "file": "page_014.md",
+            "start_time": 1797143276972,
+            "end_time": 1797143277106
+        },
+        "15": {
+            "file": "page_015.md",
+            "start_time": 1797143277106,
+            "end_time": 1797143277528
+        },
+        "16": {
+            "file": "page_016.md",
+            "start_time": 1797143277528,
+            "end_time": 1797143277916
+        },
+        "17": {
+            "file": "page_017.md",
+            "start_time": 1797143277916,
+            "end_time": 1797143278239
+        },
+        "18": {
+            "file": "page_018.md",
+            "start_time": 1797143278239,
+            "end_time": 1797143278374
+        },
+        "19": {
+            "file": "page_019.md",
+            "start_time": 1797143278374,
+            "end_time": 1797143278512
+        },
+        "20": {
+            "file": "page_020.md",
+            "start_time": 1797143278512,
+            "end_time": 1797143278884
+        },
+        "21": {
+            "file": "page_021.md",
+            "start_time": 1797143278884,
+            "end_time": 1797143279120
+        },
+        "22": {
+            "file": "page_022.md",
+            "start_time": 1797143279120,
+            "end_time": 1797143279377
+        },
+        "23": {
+            "file": "page_023.md",
+            "start_time": 1797143279377,
+            "end_time": 1797143279564
+        },
+        "24": {
+            "file": "page_024.md",
+            "start_time": 1797143279564,
+            "end_time": 1797143279908
+        },
+        "25": {
+            "file": "page_025.md",
+            "start_time": 1797143279908,
+            "end_time": 1797143280205
+        },
+        "26": {
+            "file": "page_026.md",
+            "start_time": 1797143280205,
+            "end_time": 1797143280467
+        },
+        "27": {
+            "file": "page_027.md",
+            "start_time": 1797143280467,
+            "end_time": 1797143280678
+        },
+        "28": {
+            "file": "page_028.md",
+            "start_time": 1797143280678,
+            "end_time": 1797143280986
+        },
+        "29": {
+            "file": "page_029.md",
+            "start_time": 1797143280986,
+            "end_time": 1797143281357
+        },
+        "30": {
+            "file": "page_030.md",
+            "start_time": 1797143281357,
+            "end_time": 1797143281664
+        },
+        "31": {
+            "file": "page_031.md",
+            "start_time": 1797143281664,
+            "end_time": 1797143281877
+        },
+        "32": {
+            "file": "page_032.md",
+            "start_time": 1797143281877,
+            "end_time": 1797143282327
+        },
+        "33": {
+            "file": "page_033.md",
+            "start_time": 1797143282327,
+            "end_time": 1797143282635
+        },
+        "34": {
+            "file": "page_034.md",
+            "start_time": 1797143282635,
+            "end_time": 1797143283051
+        },
+        "35": {
+            "file": "page_035.md",
+            "start_time": 1797143283051,
+            "end_time": 1797143283536
+        },
+        "36": {
+            "file": "page_036.md",
+            "start_time": 1797143283536,
+            "end_time": 1797143283827
+        },
+        "37": {
+            "file": "page_037.md",
+            "start_time": 1797143283827,
+            "end_time": 1797143284231
+        },
+        "38": {
+            "file": "page_038.md",
+            "start_time": 1797143284231,
+            "end_time": 1797143284461
+        },
+        "39": {
+            "file": "page_039.md",
+            "start_time": 1797143284461,
+            "end_time": 1797143284727
+        },
+        "40": {
+            "file": "page_040.md",
+            "start_time": 1797143284727,
+            "end_time": 1797143284878
+        },
+        "41": {
+            "file": "page_041.md",
+            "start_time": 1797143284878,
+            "end_time": 1797143285078
+        },
+        "42": {
+            "file": "page_042.md",
+            "start_time": 1797143285078,
+            "end_time": 1797143285252
+        },
+        "43": {
+            "file": "page_043.md",
+            "start_time": 1797143285252,
+            "end_time": 1797143285384
+        }
+    }
+}
