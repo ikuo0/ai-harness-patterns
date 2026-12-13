@@ -14,6 +14,7 @@ class Config(NamedTuple):
     model: str
     ollama_host: str
     llm_timeout: float
+    llm_think: bool | None
     system_prompt_template: str
     history_retention_days: int
     history_max_files: int
@@ -30,6 +31,7 @@ def create_config(
     ollama_host: str | None = None,
     model: str | None = None,
     llm_timeout: float | None = None,
+    llm_think: bool | None = None,
     system_prompt_template: str | None = None,
     history_retention_days: int | None = None,
     history_max_files: int | None = None,
@@ -48,6 +50,7 @@ def create_config(
     selected_model = config_template["model"] if model is None else model
     selected_host = config_template["ollama_host"] if ollama_host is None else ollama_host
     selected_timeout = config_template["llm_timeout"] if llm_timeout is None else llm_timeout
+    selected_think = config_template["llm_think"] if llm_think is None else llm_think
     selected_prompt = (
         config_template["system_prompt_template"]
         if system_prompt_template is None else system_prompt_template
@@ -84,6 +87,8 @@ def create_config(
         raise ValueError("llm_timeout must be a positive finite number")
     if not isinstance(selected_prompt, str):
         raise ValueError("system_prompt_template must be a string")
+    if selected_think is not None and not isinstance(selected_think, bool):
+        raise ValueError("llm_think must be a boolean or None")
     if not isinstance(selected_retention, int) or isinstance(selected_retention, bool) or selected_retention < 0:
         raise ValueError("history_retention_days must be a non-negative integer")
     if not isinstance(selected_max_files, int) or isinstance(selected_max_files, bool) or selected_max_files < 0:
@@ -102,6 +107,7 @@ def create_config(
         model=selected_model,
         ollama_host=selected_host,
         llm_timeout=float(selected_timeout),
+        llm_think=selected_think,
         system_prompt_template=selected_prompt.format(document_root=root),
         history_retention_days=selected_retention,
         history_max_files=selected_max_files,

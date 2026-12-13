@@ -1,9 +1,9 @@
 # ハーネスループ
 
 `run_harness(prompt, system_prompt, document_root, *, host, model, max_calls,
-max_tokens, token_buffer, timeout)` は Ollama に質問し、`execute_command`
+max_tokens, token_buffer, timeout, think=None)` は Ollama に質問し、`execute_command`
 のツール要求に応じてコマンドを実行し、最終回答まで再問い合わせします。
-`host` を含むキーワード引数はすべて必須です。アプリは `create_config` の
+`think` 以外のキーワード引数はすべて必須です。アプリは `create_config` の
 設定値を渡せます。`document_root` はコマンドの作業ディレクトリであり、
 ファイルアクセスやコマンドの実行範囲を制限するものではありません。
 
@@ -14,6 +14,7 @@ max_tokens, token_buffer, timeout)` は Ollama に質問し、`execute_command`
 累積トークン数と各上限）、`outputs`（入力、応答、ツール結果）、
 `messages`（会話履歴）を含む辞書です。時刻・経過時間はミリ秒です。
 ファイル保存は行わず、アプリが結果を保存します。
+`think` を指定した場合は各問い合わせに反映し、入力記録にも含めます。
 ループ中の失敗では `HarnessError` またはその派生例外
 `TokenLimitExceeded`、`LoopLimitExceeded` を送出し、例外の `result` に
 通常の戻り値と同形式の途中結果を保持します。引数の不正は `ValueError` です。
@@ -40,6 +41,7 @@ python -m impl_01_os_tools.src.libs.harness.harness \
 ```
 
 標準入力で質問を渡します。`--model`、`--timeout`、`--max-calls`、
-`--max-tokens`、`--token-buffer` を指定できます。成功時は結果を JSON で
+`--max-tokens`、`--token-buffer`、`--think=true`、`--think=false` を指定できます。
+従来の `--no-think` も `--think=false` として使用できます。成功時は結果を JSON で
 標準出力に表示します。`HarnessError` 時は途中結果を標準出力に、
 エラーを標準エラー出力に表示し、終了コード 1 を返します。

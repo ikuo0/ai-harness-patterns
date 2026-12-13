@@ -90,6 +90,26 @@ class LlmTests(unittest.TestCase):
             "/api/chat", {"model": "qwen3:8b", "messages": messages, "tools": tools, "stream": False},
         ))
 
+    def test_chat_think_option_is_sent_only_when_specified(self):
+        messages = [{"role": "user", "content": "question"}]
+        for value in (False, True):
+            with self.subTest(value=value):
+                chat("qwen3:8b", messages, host=self.host, think=value)
+                self.assertIs(FakeOllamaHandler.requests[-1][1]["think"], value)
+        with self.assertRaisesRegex(ValueError, "think"):
+            chat("qwen3:8b", messages, host=self.host, think="false")
+
+    def test_chat_cli_passes_think_value(self):
+        for value in (False, True):
+            with self.subTest(value=value):
+                completed = subprocess.run(
+                    [sys.executable, "-B", "-m", "impl_01_os_tools.src.libs.llm.llm",
+                     "--host", self.host, "chat", f"--think={str(value).lower()}"],
+                    input='[{"role":"user","content":"question"}]', text=True, capture_output=True,
+                )
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertIs(FakeOllamaHandler.requests[-1][1]["think"], value)
+
     def test_query_saves_full_tool_call_without_executing_it(self):
         tool_call = {"function": {"name": "execute_command", "arguments": {"command": "find", "args": ["."]}}}
         FakeOllamaHandler.reply = {

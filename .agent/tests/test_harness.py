@@ -102,6 +102,7 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["metadata"]["total_tokens"], 325)
         self.assertEqual(result["outputs"][-1]["response"]["total_tokens"], 175)
         first_request = HarnessHandler.requests[0][1]
+        self.assertNotIn("think", first_request)
         self.assertEqual(first_request["tools"][0]["function"]["name"], "execute_command")
         second_messages = HarnessHandler.requests[1][1]["messages"]
         self.assertEqual(second_messages[-2]["tool_calls"][0]["function"]["name"], "execute_command")
@@ -206,12 +207,14 @@ class HarnessTests(unittest.TestCase):
         command = [
             sys.executable, "-B", "-m", "impl_01_os_tools.src.libs.harness.harness",
             "--document-root", str(self.root), "--input-system-prompt", str(system),
-            "--host", self.host, "--max-calls", "1",
+            "--host", self.host, "--max-calls", "1", "--think=false",
         ]
         completed = subprocess.run(command, input="question", text=True, capture_output=True)
         self.assertEqual(completed.returncode, 1)
         self.assertIn("Maximum LLM calls", completed.stderr)
         self.assertEqual(json.loads(completed.stdout)["outputs"][-1]["type"], "tool_call")
+        self.assertIs(HarnessHandler.requests[0][1]["think"], False)
+        self.assertIs(json.loads(completed.stdout)["outputs"][0]["response"]["think"], False)
 
 
 if __name__ == "__main__":

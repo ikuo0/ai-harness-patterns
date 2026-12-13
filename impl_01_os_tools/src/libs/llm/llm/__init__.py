@@ -69,6 +69,7 @@ def chat(
     *,
     host: str,
     timeout: float = DEFAULT_TIMEOUT,
+    think: bool | None = None,
 ) -> dict[str, Any]:
     """Send one chat request and return the complete Ollama response."""
     if not isinstance(model, str) or not model.strip():
@@ -77,9 +78,13 @@ def chat(
         raise ValueError("messages must be a non-empty list of objects")
     if tools is not None and (not isinstance(tools, list) or not all(isinstance(item, dict) for item in tools)):
         raise ValueError("tools must be a list of objects")
+    if think is not None and not isinstance(think, bool):
+        raise ValueError("think must be a boolean or None")
     payload: dict[str, Any] = {"model": model, "messages": messages, "stream": False}
     if tools is not None:
         payload["tools"] = tools
+    if think is not None:
+        payload["think"] = think
     response = _request("/api/chat", payload, host=host, timeout=timeout)
     prompt_tokens = response.get("prompt_eval_count")
     completion_tokens = response.get("eval_count")

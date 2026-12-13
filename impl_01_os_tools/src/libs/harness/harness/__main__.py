@@ -16,6 +16,9 @@ def main() -> None:
     parser.add_argument("--host", required=True)
     parser.add_argument("--model", default=config_template["model"])
     parser.add_argument("--timeout", type=float, default=config_template["llm_timeout"])
+    think_options = parser.add_mutually_exclusive_group()
+    think_options.add_argument("--think", choices=("true", "false"))
+    think_options.add_argument("--no-think", dest="think", action="store_const", const="false", help=argparse.SUPPRESS)
     parser.add_argument("--max-calls", type=int, default=config_template["harness_max_calls"])
     parser.add_argument("--max-tokens", type=int, default=config_template["harness_max_tokens"])
     parser.add_argument("--token-buffer", type=int, default=config_template["harness_token_buffer"])
@@ -32,6 +35,7 @@ def main() -> None:
             max_tokens=args.max_tokens,
             token_buffer=args.token_buffer,
             timeout=args.timeout,
+            think=config_template["llm_think"] if args.think is None else args.think == "true",
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except HarnessError as error:

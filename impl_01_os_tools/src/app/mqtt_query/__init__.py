@@ -20,6 +20,8 @@ SYSTEM_PROMPT = (
     "execute_command で資料を検索・確認し、回答には根拠となるファイル名を示してください。"
     "資料から確認できない場合はその旨を伝えてください。"
     "コマンドはシェルを介さず実行されるため、引数を分けて指定してください。"
+    "検索初期段階は大文字小文字を区別しない検索とする"
+    "解析時には大文字小文字を区別して正確に資料を確認する"
 )
 
 
@@ -49,6 +51,7 @@ def query_mqtt(prompt: str, config: Config) -> tuple[str, str]:
                 max_tokens=config.harness_max_tokens,
                 token_buffer=config.harness_token_buffer,
                 timeout=config.llm_timeout,
+                think=config.llm_think,
             )
         except HarnessError as error:
             error.result["metadata"]["history_id"] = history_id

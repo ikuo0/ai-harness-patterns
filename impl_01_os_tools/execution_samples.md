@@ -3,7 +3,11 @@
 python -m impl_01_os_tools.src.app.mqtt_query \
   --history-directory tmp/impl_01_os_tools_work/history \
   --log-directory tmp/impl_01_os_tools_work/logs \
-  --ollama-host http://ollama:11434
+  --ollama-host http://ollama:11434 \
+  --timeout 300 \
+  --think=false
+
+# --think=false は思考の無効化を指定します。応答時間や動作はモデルに依存します。
 ```
 
 # サンプルプロンプト

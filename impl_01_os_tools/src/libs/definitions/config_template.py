@@ -10,6 +10,7 @@ class ConfigTemplate(TypedDict):
     model: str
     ollama_host: str
     llm_timeout: float
+    llm_think: bool | None
     system_prompt_template: str
     history_retention_days: int
     history_max_files: int
@@ -25,6 +26,7 @@ config_template: ConfigTemplate = {
     "model": "qwen3:8b",
     "ollama_host": "http://localhost:11434",
     "llm_timeout": 120.0,
+    "llm_think": None,
     "system_prompt_template": "{document_root} を検索、解析等するためのシステムです、それ以外の質問には応答しないでください。",
     "history_retention_days": 7,
     "history_max_files": 100,

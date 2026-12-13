@@ -11,7 +11,7 @@ python -m impl_01_os_tools.src.app.mqtt_query \
   --ollama-host http://ollama:11434
 ```
 
-起動時に設定されたホスト、モデル、入力方法を標準エラー出力に表示します。
+起動時に設定されたホスト、モデル、think の値、入力方法を標準エラー出力に表示します。
 標準入力で質問し、Ctrl+D で送信します。回答を標準出力に、履歴 ID を
 標準エラー出力に表示します。入力受付後は待機メッセージを表示し、標準エラー出力が
 端末の場合は処理中に回転表示します。エラー時は標準出力と標準エラー出力に理由を表示し、
@@ -19,6 +19,10 @@ python -m impl_01_os_tools.src.app.mqtt_query \
 設定テンプレートの既定値の順に接続先を優先します。
 `--model`、`--timeout`、`--history-retention-days`、`--history-max-files`、
 `--max-calls`、`--max-tokens`、`--token-buffer` で設定を上書きできます。
+`--think=false` は各問い合わせに `think: false` を指定し、`--think=true` は `true` を指定します。
+どちらも指定しない場合は `llm_think` の設定値を使用し、既定の `None` では
+フィールドを省略してモデルの既定動作に従います。実際の動作はモデルに依存します。
+従来の `--no-think` も `--think=false` として使用できます。
 
 ## ログ
 

@@ -69,6 +69,8 @@ class MqttQueryTests(unittest.TestCase):
         ]
         completed = self.run_cli("MQTTとは？", "--model", "test-model", "--max-calls", "3")
         self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("think: モデル既定", completed.stderr)
+        self.assertNotIn("think", HarnessHandler.requests[0][1])
         history, saved = self.saved_history()
         self.assertEqual(completed.stdout.strip(), saved["outputs"][-1]["response"]["message"]["content"])
         self.assertIn(history.name, completed.stderr)
@@ -97,6 +99,36 @@ class MqttQueryTests(unittest.TestCase):
         self.assertEqual(answer, "saved answer")
         self.assertTrue((self.history / history_id / "result.json").is_file())
         self.assertIsNone(history_id_context.get())
+
+    def test_false_think_option_is_sent_for_every_harness_call(self):
+        HarnessHandler.responses = [
+            reply(calls=[tool_call("find", [".", "-name", "index.json"])]),
+            reply(content="answer"),
+        ]
+        completed = self.run_cli("question", "--think=false")
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("think: false", completed.stderr)
+        self.assertEqual(len(HarnessHandler.requests), 2)
+        self.assertTrue(all(request[1].get("think") is False for request in HarnessHandler.requests))
+        _, saved = self.saved_history()
+        self.assertIs(saved["outputs"][0]["response"]["think"], False)
+
+    def test_true_think_option_and_legacy_no_think(self):
+        for option, expected in (("--think=true", True), ("--no-think", False)):
+            with self.subTest(option=option):
+                HarnessHandler.responses = [reply(content="answer")]
+                completed = self.run_cli("question", option)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertIs(HarnessHandler.requests[-1][1]["think"], expected)
+                self.assertIn(f"think: {str(expected).lower()}", completed.stderr)
+
+    def test_invalid_or_conflicting_think_options_are_rejected(self):
+        for options in (("--think=invalid",), ("--think=true", "--no-think")):
+            with self.subTest(options=options):
+                completed = self.run_cli("question", *options)
+                self.assertNotEqual(completed.returncode, 0)
+                self.assertEqual(HarnessHandler.requests, [])
+                self.assertFalse(self.history.exists())
 
     def test_history_id_context_restored_after_error(self):
         config = create_config(DOCUMENT_ROOT, self.history, ollama_host=self.host, system_prompt_template=SYSTEM_PROMPT)
@@ -141,7 +173,7 @@ class MqttQueryTests(unittest.TestCase):
         env["OLLAMA_HOST"] = "http://127.0.0.1:1"
         process = subprocess.Popen(
             [sys.executable, "-B", "-m", MODULE, "--history-directory", str(self.history),
-             "--ollama-host", self.host, "--model", "test-model"],
+             "--ollama-host", self.host, "--model", "test-model", "--think=false"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             cwd=self.root, env=env,
         )
@@ -151,6 +183,7 @@ class MqttQueryTests(unittest.TestCase):
             startup = os.read(process.stderr.fileno(), 4096).decode("utf-8")
             self.assertIn(f"ホスト: {self.host}", startup)
             self.assertIn("モデル: test-model", startup)
+            self.assertIn("think: false", startup)
             self.assertIn("プロンプトを入力してください。Ctrl+Dで入力終了です。", startup)
         finally:
             stdout, stderr = process.communicate(input=b"question", timeout=15)

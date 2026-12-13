@@ -16,6 +16,9 @@ def main() -> None:
     subparsers.add_parser("models")
     chat_parser = subparsers.add_parser("chat", help="Read a JSON messages array from stdin")
     chat_parser.add_argument("--model", default=DEFAULT_MODEL)
+    think_options = chat_parser.add_mutually_exclusive_group()
+    think_options.add_argument("--think", choices=("true", "false"))
+    think_options.add_argument("--no-think", dest="think", action="store_const", const="false", help=argparse.SUPPRESS)
     chat_parser.add_argument("--tools-file", help="JSON file containing a tools array")
     args = parser.parse_args()
 
@@ -30,7 +33,8 @@ def main() -> None:
             if args.tools_file:
                 with open(args.tools_file, encoding="utf-8") as file:
                     tools = json.load(file)
-            result = chat(args.model, messages, tools, host=args.host, timeout=args.timeout)
+            think = None if args.think is None else args.think == "true"
+            result = chat(args.model, messages, tools, host=args.host, timeout=args.timeout, think=think)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, RuntimeError) as error:
         print(f"llm: {error}", file=sys.stderr)

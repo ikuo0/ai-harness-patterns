@@ -19,6 +19,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.model, "qwen3:8b")
         self.assertEqual(config.ollama_host, "http://localhost:11434")
         self.assertEqual(config.llm_timeout, 120.0)
+        self.assertIsNone(config.llm_think)
         self.assertEqual(config.history_retention_days, 7)
         self.assertEqual(config.history_max_files, 100)
         self.assertEqual(config.harness_max_calls, 10)
@@ -37,6 +38,7 @@ class ConfigTests(unittest.TestCase):
             model="custom:model",
             ollama_host="http://example.test:11434",
             llm_timeout=30.5,
+            llm_think=False,
             system_prompt_template="Read {document_root}",
             history_retention_days=0,
             history_max_files=0,
@@ -48,6 +50,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.log_directory, "/logs")
         self.assertEqual(config.ollama_host, "http://example.test:11434")
         self.assertEqual(config.llm_timeout, 30.5)
+        self.assertIs(config.llm_think, False)
         self.assertEqual(config.system_prompt_template, "Read /documents")
         self.assertEqual(config.history_retention_days, 0)
         self.assertEqual(config.history_max_files, 0)
@@ -65,6 +68,7 @@ class ConfigTests(unittest.TestCase):
             {"ollama_host": ""},
             {"llm_timeout": 0},
             {"llm_timeout": float("nan")},
+            {"llm_think": "false"},
             {"history_retention_days": -1},
             {"history_max_files": -1},
             {"harness_max_calls": 0},
@@ -91,6 +95,11 @@ class ConfigTests(unittest.TestCase):
                 create_config("/documents", "/history", ollama_host=os.environ["OLLAMA_HOST"]).ollama_host,
                 "http://environment:11434",
             )
+
+    def test_think_override_preserves_false(self):
+        with patch.dict(config_template, {"llm_think": True}):
+            self.assertIs(create_config("/documents", "/history").llm_think, True)
+            self.assertIs(create_config("/documents", "/history", llm_think=False).llm_think, False)
 
     def test_application_template_host_is_resolved_and_passed_explicitly(self):
         with patch.dict(config_template, {"ollama_host": "http://app-config:11434"}):

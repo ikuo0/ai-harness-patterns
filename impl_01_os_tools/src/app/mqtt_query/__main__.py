@@ -38,6 +38,9 @@ def main() -> None:
     parser.add_argument("--ollama-host", help="Ollama URL (overrides OLLAMA_HOST)")
     parser.add_argument("--model")
     parser.add_argument("--timeout", type=float)
+    think_options = parser.add_mutually_exclusive_group()
+    think_options.add_argument("--think", choices=("true", "false"), help="Enable or disable model thinking")
+    think_options.add_argument("--no-think", dest="think", action="store_const", const="false", help=argparse.SUPPRESS)
     parser.add_argument("--history-retention-days", type=int)
     parser.add_argument("--history-max-files", type=int)
     parser.add_argument("--max-calls", type=int)
@@ -58,6 +61,7 @@ def main() -> None:
             ollama_host=args.ollama_host if args.ollama_host is not None else os.environ.get("OLLAMA_HOST"),
             model=args.model,
             llm_timeout=args.timeout,
+            llm_think=None if args.think is None else args.think == "true",
             system_prompt_template=SYSTEM_PROMPT,
             history_retention_days=args.history_retention_days,
             history_max_files=args.history_max_files,
@@ -94,6 +98,7 @@ def main() -> None:
         print(
             f"ホスト: {config.ollama_host}\n"
             f"モデル: {config.model}\n"
+            f"think: {'モデル既定' if config.llm_think is None else str(config.llm_think).lower()}\n"
             "プロンプトを入力してください。Ctrl+Dで入力終了です。",
             file=sys.stderr,
             flush=True,

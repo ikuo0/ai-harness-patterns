@@ -55,6 +55,7 @@ def run_harness(
     max_tokens: int,
     token_buffer: int,
     timeout: float,
+    think: bool | None = None,
 ) -> dict[str, Any]:
     """Run a bounded tool loop, returning events for the application to persist."""
     validate_host(host)
@@ -72,6 +73,8 @@ def run_harness(
         raise ValueError("max_tokens must be a positive integer")
     if not isinstance(token_buffer, int) or isinstance(token_buffer, bool) or token_buffer < 0:
         raise ValueError("token_buffer must be a non-negative integer")
+    if think is not None and not isinstance(think, bool):
+        raise ValueError("think must be a boolean or None")
 
     start_time = time.time_ns() // 1_000_000
     start_monotonic = time.monotonic_ns()
@@ -83,6 +86,8 @@ def run_harness(
         "type": "input",
         "response": {"messages": messages.copy(), "tools": _TOOLS},
     }]
+    if think is not None:
+        outputs[0]["response"]["think"] = think
     calls = 0
     total_tokens = 0
 
@@ -108,7 +113,7 @@ def run_harness(
             raise TokenLimitExceeded("Cumulative token budget exceeded", result())
         calls += 1
         try:
-            response = chat(model, messages, _TOOLS, host=host, timeout=timeout)
+            response = chat(model, messages, _TOOLS, host=host, timeout=timeout, think=think)
         except InvalidTokenUsageError as error:
             outputs.append({"type": "error", "error": str(error), "response": error.response})
             raise HarnessError(str(error), result()) from error
